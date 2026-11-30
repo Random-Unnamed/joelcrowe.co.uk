@@ -34,7 +34,7 @@ content:
         type: text
       - name: body
         label: Article
-        type: rich-text
+        type: text
 
   - name: site
     label: Site text
