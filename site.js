@@ -14,7 +14,7 @@
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
       .replace(/`([^`]+)`/g, "<code>$1</code>");
-    return src.split(/\n{2,}/).map(b => {
+    return src.replace(/\r\n?/g, "\n").split(/\n[ \t]*\n/).map(b => {
       b = b.trim(); if (!b) return "";
       const h = b.match(/^(#{1,4})\s+(.*)$/); if (h) return `<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`;
       if (/^[-*]\s/.test(b)) return "<ul>" + b.split(/\n/).map(l => `<li>${inline(l.replace(/^[-*]\s+/, ""))}</li>`).join("") + "</ul>";
@@ -39,6 +39,7 @@
   function common(S) {
     document.querySelectorAll("[data-text]").forEach(e => { e.textContent = S[e.dataset.text] ?? ""; });
     const mail = $("contact-email"); if (mail) { mail.textContent = S.contact_email; mail.href = "mailto:" + S.contact_email; }
+    const ail = $("ai-link"); if (ail) { ail.textContent = S.ai_link_text || ""; ail.hidden = !S.ai_link_text; }
     const L = (Array.isArray(S.links) ? S.links : []).filter(l => l && l.url);
     const box = $("links");
     const lh = box && box.querySelector("h2"); if (lh) lh.textContent = S.links_heading || "Links";
@@ -64,6 +65,10 @@
           <div class="card-text"><time>${fmtDate(a.date)}</time><h3>${esc(a.title)}</h3>
           <p>${esc(a.summary || "")}</p><span class="more">${esc(S.read_more)} →</span></div></a>`).join("")
         : `<p class="muted">${esc(S.no_articles)}</p>`);
+    } else if (page === "ai") {
+      const t = S.ai_page_title || "";
+      document.title = t ? `${t} · ${S.site_title}` : S.site_title;
+      set("aipage", (t ? `<h1>${esc(t)}</h1>` : "") + `<div class="prose">${S.ai_page_body ? body(S.ai_page_body) : ""}</div>`);
     } else if (page === "article") {
       const want = new URLSearchParams(location.search).get("a");
       const a = A.find(x => slugOf(x) === want);

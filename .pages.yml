@@ -65,3 +65,6 @@ content:
           - { name: label, label: Link text (e.g. Apprentice Insider), type: string }
           - { name: url, label: Web address, type: string }
       - { name: credit, label: Credit line (footer), type: text }
+      - { name: ai_link_text, label: AI page link text (after the credit line), type: string }
+      - { name: ai_page_title, label: AI page title, type: string }
+      - { name: ai_page_body, label: AI page text, type: text }
