@@ -22,6 +22,6 @@
   ],
   "credit": "Every article on this site is written by me, Joel Crowe. The website itself (its design and code) was built by Claude, an AI assistant. I am also in charge of Apprentice Insider.",
   "ai_link_text": "How Ai used",
-  "ai_page_title": "How do I use Ai on this site",
+  "ai_page_title": "How do I use Ai on this site?",
   "ai_page_body": "Claude (Made by Anthropic) writes all the code for the website based of my instructions for things such as layout. I may also use it for advice on things such as connecting to Github and Cloudflare.\n\n- When it comes to the articles I write them all myself without Ai assistance, once I have written and checked the article in a word document I paste it into Claude and it formats it, before adding it to the site. Once it is on the site I immediately check the website to ensure Claude has not edited anything I have written.\n- In terms of cover images, graphs and photos any made by Claude or a plotting tool are clearly labelled. All photos that mention working are all my own photos and are left unedited by Claude. I upload these directly to the website myself to ensure they remain unedited.\n-When it comes to the maths itself all of it is my own, I get information from reliable sources whether it be from books written by mathematicians such as Hannah Fry or youtube channels such as Standup Maths. Anything such as deriving equations I do myself without research unless clearly stated otherwise."
 }
